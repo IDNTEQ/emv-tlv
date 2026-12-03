@@ -1,0 +1,70 @@
+{
+  "name": "emv-tlv",
+  "version": "0.1.0",
+  "description": "Dependency-free BER-TLV parser for EMV chip-card data, with DOL parsing, an EMV tag dictionary and Book 3/Book 4 value decoders.",
+  "keywords": [
+    "emv",
+    "tlv",
+    "ber-tlv",
+    "bertlv",
+    "dol",
+    "pdol",
+    "cdol",
+    "chip-card",
+    "smart-card",
+    "payments",
+    "emv-tags",
+    "tvr",
+    "aip",
+    "cvm",
+    "afl"
+  ],
+  "homepage": "https://idnteq.net/tools/tlv-parser/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/IDNTEQ/emv-tlv.git"
+  },
+  "bugs": {
+    "url": "https://github.com/IDNTEQ/emv-tlv/issues"
+  },
+  "license": "MIT",
+  "author": "IDNTEQ",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./tags": {
+      "types": "./dist/tags/index.d.ts",
+      "import": "./dist/tags/index.js"
+    },
+    "./decoders": {
+      "types": "./dist/decoders/index.d.ts",
+      "import": "./dist/decoders/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "size": "node scripts/size.mjs",
+    "prepublishOnly": "pnpm run typecheck && pnpm test && pnpm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
