@@ -1,4 +1,4 @@
-# emv-tlv
+# @idnteq/emv-tlv
 
 Dependency-free TypeScript parser for BER-TLV as used in EMV chip-card data: FCI, GET PROCESSING OPTIONS responses, records, ISO 8583 DE 55, and Data Object Lists (PDOL, CDOL1, CDOL2). An optional EMV tag dictionary and value decoders come as separate entry points, so the core stays small.
 
@@ -13,13 +13,13 @@ Dependency-free TypeScript parser for BER-TLV as used in EMV chip-card data: FCI
 ## Install
 
 ```sh
-npm install emv-tlv
+npm install @idnteq/emv-tlv
 ```
 
 ## Use
 
 ```ts
-import { parseTlv, parseDol } from 'emv-tlv';
+import { parseTlv, parseDol } from '@idnteq/emv-tlv';
 
 const r = parseTlv('6F1A840E315041592E5359532E4444463031A5088801025F2D02656E');
 r.nodes[0].tag; // => '6F'
@@ -33,7 +33,7 @@ dol.nodes.map((n) => [n.tag, n.length]); // => [['9F02', 6], ['9F03', 6], ['9F1A
 The parser never throws. Bad hex, a value longer than the data, or a limit that is hit comes back as `error` with the byte offset, together with the nodes read up to that point:
 
 ```ts
-import { parseTlv, tlvIsClean } from 'emv-tlv';
+import { parseTlv, tlvIsClean } from '@idnteq/emv-tlv';
 
 const r = parseTlv('9F2608AABBCC');
 r.error; // => 'Value truncated: declared 8 bytes, only 3 present'
@@ -45,7 +45,7 @@ tlvIsClean(r); // => false
 Rebuild TLV from nodes. Lengths of constructed templates are recomputed from their children:
 
 ```ts
-import { serializeTlv, encodeLength } from 'emv-tlv';
+import { serializeTlv, encodeLength } from '@idnteq/emv-tlv';
 
 serializeTlv([{ tag: '70', constructed: true, valueHex: '', children: [
   { tag: '5F34', constructed: false, valueHex: '01' },
@@ -56,7 +56,7 @@ encodeLength(200); // => '81C8'
 Hex helpers:
 
 ```ts
-import { normalizeHex, hexToBytes, bytesToHex, hexInputError } from 'emv-tlv';
+import { normalizeHex, hexToBytes, bytesToHex, hexInputError } from '@idnteq/emv-tlv';
 
 normalizeHex('0x9f 02:06'); // => '9f0206'
 bytesToHex(hexToBytes('9f 02 06')); // => '9F0206'
@@ -68,8 +68,8 @@ hexInputError('9F0'); // => 'Invalid hex: odd number of digits (3). A digit is m
 Pass the EMV dictionary to name the tags, decode values (dates, amounts with their currency, country and currency codes, PAN, Track 2, AFL, CVM List, CVM Results, bitmaps) and get a `warning` on values that break the rules of their tag:
 
 ```ts
-import { parseTlv, tlvToText } from 'emv-tlv';
-import { emvDictionary, lookupTag, decodeBitmap } from 'emv-tlv/tags';
+import { parseTlv, tlvToText } from '@idnteq/emv-tlv';
+import { emvDictionary, lookupTag, decodeBitmap } from '@idnteq/emv-tlv/tags';
 
 const r = parseTlv('9F02060000000012345F2A0208409A03251231', { dictionary: emvDictionary });
 r.nodes[0].name; // => 'Amount, Authorised (Numeric)'
@@ -89,8 +89,8 @@ The dictionary holds 89 tags from EMV 4.4 Books 1–4 and the EMV Contactless Bo
 Any object with a `lookup(tag)` method works as a dictionary, so you can add your own tags:
 
 ```ts
-import { parseTlv } from 'emv-tlv';
-import { emvDictionary, type TagDef } from 'emv-tlv/tags';
+import { parseTlv } from '@idnteq/emv-tlv';
+import { emvDictionary, type TagDef } from '@idnteq/emv-tlv/tags';
 
 const mine = {
   ...emvDictionary,
@@ -104,7 +104,7 @@ parseTlv('C101015F340101', { dictionary: mine }).nodes.map((n) => n.name); // =>
 The decoders also work on their own, on a bare value (hex or bytes):
 
 ```ts
-import { decodeAfl, decodeCvmList, decodeTvr, decodeTerminalCapabilities } from 'emv-tlv/decoders';
+import { decodeAfl, decodeCvmList, decodeTvr, decodeTerminalCapabilities } from '@idnteq/emv-tlv/decoders';
 
 decodeAfl('0801010010010201').details; // => ['Entry 1: SFI 1, record 1, 0 for offline data authentication', 'Entry 2: SFI 2, records 1–2, 1 for offline data authentication']
 decodeCvmList('000000000000000042031F03').summary; // => '2 CV Rules, X = 0, Y = 0'

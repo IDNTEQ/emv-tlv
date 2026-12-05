@@ -1,7 +1,7 @@
 /**
  * Every ```ts example in README.md runs here. A line ending in `// => value`
  * is an assertion: the expression before it must equal `value`. Imports of
- * 'emv-tlv', 'emv-tlv/tags' and 'emv-tlv/decoders' are pointed at src/.
+ * '@idnteq/emv-tlv', '@idnteq/emv-tlv/tags' and '@idnteq/emv-tlv/decoders' are pointed at src/.
  */
 import { describe, it, expect } from 'vitest';
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -13,9 +13,9 @@ const blocks = [...readme.matchAll(/```ts\n([\s\S]*?)```/g)].map((m) => m[1]!);
 const outDir = new URL('test/.readme/', root);
 
 const ENTRY: Record<string, string> = {
-  'emv-tlv': '../../src/index.js',
-  'emv-tlv/tags': '../../src/tags/index.js',
-  'emv-tlv/decoders': '../../src/decoders/index.js',
+  '@idnteq/emv-tlv': '../../src/index.js',
+  '@idnteq/emv-tlv/tags': '../../src/tags/index.js',
+  '@idnteq/emv-tlv/decoders': '../../src/decoders/index.js',
 };
 
 function balance(s: string): number {

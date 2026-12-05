@@ -6,9 +6,9 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const entries = [
-  ['emv-tlv', `export * from './dist/index.js';`],
-  ['emv-tlv/tags', `export * from './dist/tags/index.js';`],
-  ['emv-tlv/decoders', `export * from './dist/decoders/index.js';`],
+  ['@idnteq/emv-tlv', `export * from './dist/index.js';`],
+  ['@idnteq/emv-tlv/tags', `export * from './dist/tags/index.js';`],
+  ['@idnteq/emv-tlv/decoders', `export * from './dist/decoders/index.js';`],
   ['parseTlv only (tree-shaken)', `export { parseTlv } from './dist/index.js';`],
   ['parseTlv + emvDictionary', `export { parseTlv } from './dist/index.js'; export { emvDictionary } from './dist/tags/index.js';`],
 ];
