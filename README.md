@@ -63,7 +63,7 @@ bytesToHex(hexToBytes('9f 02 06')); // => '9F0206'
 hexInputError('9F0'); // => 'Invalid hex: odd number of digits (3). A digit is missing or extra.'
 ```
 
-## Tag names and value decoding: `emv-tlv/tags`
+## Tag names and value decoding: `@idnteq/emv-tlv/tags`
 
 Pass the EMV dictionary to name the tags, decode values (dates, amounts with their currency, country and currency codes, PAN, Track 2, AFL, CVM List, CVM Results, bitmaps) and get a `warning` on values that break the rules of their tag:
 
@@ -99,7 +99,7 @@ const mine = {
 parseTlv('C101015F340101', { dictionary: mine }).nodes.map((n) => n.name); // => ['Terminal-specific setting', 'Application PAN Sequence Number (PSN)']
 ```
 
-## Value decoders: `emv-tlv/decoders`
+## Value decoders: `@idnteq/emv-tlv/decoders`
 
 The decoders also work on their own, on a bare value (hex or bytes):
 
@@ -130,15 +130,15 @@ decodeTerminalCapabilities('E0F8C8').filter((b) => b.set).length; // => 11
 
 | Import | Contents |
 |---|---|
-| `emv-tlv` | `parseTlv`, `parseDol`, `tlvIsClean`, `tlvToText`, `serializeTlv`, `encodeLength`, limits, hex helpers, `EmvError` |
-| `emv-tlv/tags` | `emvDictionary`, `EMV_TAGS`, `lookupTag`, `decodeTagValue`, `decodeBitmap`, ISO country and currency code lookups |
-| `emv-tlv/decoders` | the decoders above and their bit maps |
+| `@idnteq/emv-tlv` | `parseTlv`, `parseDol`, `tlvIsClean`, `tlvToText`, `serializeTlv`, `encodeLength`, limits, hex helpers, `EmvError` |
+| `@idnteq/emv-tlv/tags` | `emvDictionary`, `EMV_TAGS`, `lookupTag`, `decodeTagValue`, `decodeBitmap`, ISO country and currency code lookups |
+| `@idnteq/emv-tlv/decoders` | the decoders above and their bit maps |
 
 Limits: `MAX_TLV_BYTES` (65536 bytes of input), `MAX_TLV_DEPTH` (32 nested templates), `MAX_TLV_NODES` (5000 data objects). Beyond a limit, parsing stops with an error naming the byte offset.
 
 ## Online version
 
-The same parser runs the free [EMV TLV parser](https://idnteq.net/tools/tlv-parser/) at idnteq.net, which adds a tree view, tag pages and a builder. It runs in the browser and does not send what you type.
+The free [EMV TLV parser](https://idnteq.net/tools/tlv-parser/) at idnteq.net uses the same code and adds a tree view, tag pages and a builder. It runs in the browser; nothing you paste is sent anywhere.
 
 ## Specifications
 

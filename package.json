@@ -1,6 +1,6 @@
 {
   "name": "@idnteq/emv-tlv",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Dependency-free BER-TLV parser for EMV chip-card data, with DOL parsing, an EMV tag dictionary and Book 3/Book 4 value decoders.",
   "keywords": [
     "emv",
