@@ -208,6 +208,7 @@ describe('bitmaps (EMV 4.4 Book 3)', () => {
     expect(labels[0]).toMatch(/^b3 bit8: set, but not named/);
     expect(labels[1]).toMatch(/^b3 bit7: set, but not named/);
     expect(setBits(parse('9F660480000000').nodes[0]!)).toEqual(['b1 bit8: Mag-stripe mode supported']);
+    expect(setBits(parse('9F660400200000').nodes[0]!)).toEqual(['b2 bit6: (Contact chip) Offline PIN supported']);
   });
   it('decodeBitmap reads a bare value by tag', () => {
     expect(decodeBitmap('9B', 'E800')!.filter((b) => b.set).map((b) => b.label)).toEqual([
@@ -368,7 +369,7 @@ describe('N01: one canonical definition per tag', () => {
     }
   });
   it('every entry cites a public EMVCo book', () => {
-    for (const t of EMV_TAGS) expect(t.source, t.tag).toMatch(/^Book (1|2|3|4|C(-\d+)? \(contactless\))$/);
+    for (const t of EMV_TAGS) expect(t.source, t.tag).toMatch(/^Book (1|2|3|4|(A|C(-\d+)?) \(contactless\))$/);
   });
   it('9F26 and 9F34 keep their full descriptions', () => {
     expect(lookupTag('9F26')!.description).toMatch(/Type is indicated by the CID/);

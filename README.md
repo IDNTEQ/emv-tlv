@@ -8,7 +8,7 @@ Dependency-free TypeScript parser for BER-TLV as used in EMV chip-card data: FCI
 - Reports lengths that do not add up instead of throwing away the rest of the data
 - Serializer to rebuild TLV from nodes
 - Accepts messy hex: spaces, newlines, `0x` prefixes, mixed case
-- ESM with type definitions, no runtime dependencies, Node 18+ and browsers
+- ESM with type definitions, no runtime dependencies, Node 20+ and browsers
 
 ## Install
 

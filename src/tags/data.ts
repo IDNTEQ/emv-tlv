@@ -128,8 +128,9 @@ export const EMV_TAGS: TagDef[] = [
   { tag: '9F4B', name: 'Signed Dynamic Application Data (SDAD)', format: 'b', length: 'var', source: 'Book 2', template: '77 or 80', description: 'Digital signature by the card on critical application parameters, for DDA (response to INTERNAL AUTHENTICATE) or CDA (response to GENERATE AC). Its length is the length of the ICC public key modulus; the terminal recovers it with the ICC public key (EMV 4.4 Book 2 §6.5 and §6.6; listed in Book 3 Annex A1).' },
   { tag: '9F4C', name: 'ICC Dynamic Number', format: 'b', length: '2-8', source: 'Book 3' },
   { tag: '9F4D', name: 'Log Entry', format: 'b', length: '2', source: 'Book 3' },
-  // EMV Contactless Book A (Entry Point) and Book C-3 Annex A. Bytes 1 and 2 only.
-  { tag: '9F66', name: 'Terminal Transaction Qualifiers (TTQ)', format: 'b', length: '4', source: 'Book C (contactless)', description: 'Reader capabilities and requirements sent to a contactless card. Only the byte 1 and byte 2 flags listed here are named; set bits in bytes 3 and 4 are reported but not named.', bits: [
+  // EMV Contactless Book A (Architecture and General Requirements) §5.7 Table 5-4, also listed in
+  // Book C-3 Annex A.2. Bytes 1 and 2 only.
+  { tag: '9F66', name: 'Terminal Transaction Qualifiers (TTQ)', format: 'b', length: '4', source: 'Book A (contactless)', description: 'Reader capabilities and requirements sent to a contactless card. Only the byte 1 and byte 2 flags listed here are named; set bits in bytes 3 and 4 are reported but not named.', bits: [
     { byte: 1, bit: 8, meaning: 'Mag-stripe mode supported' },
     { byte: 1, bit: 6, meaning: 'EMV mode supported' },
     { byte: 1, bit: 5, meaning: 'EMV contact chip supported' },
@@ -139,7 +140,7 @@ export const EMV_TAGS: TagDef[] = [
     { byte: 1, bit: 1, meaning: 'Offline Data Authentication for Online Authorizations supported' },
     { byte: 2, bit: 8, meaning: 'Online cryptogram required' },
     { byte: 2, bit: 7, meaning: 'CVM required' },
-    { byte: 2, bit: 6, meaning: 'Offline PIN supported' },
+    { byte: 2, bit: 6, meaning: '(Contact chip) Offline PIN supported' },
   ] },
   // EMV Contactless Book C-3 (Kernel 3) Annex A.2 and Book C-7 (Kernel 7) Annex A. Byte 1 bit 1 is not named: its meaning was not traced to a public book.
   { tag: '9F6C', name: 'Card Transaction Qualifiers (CTQ)', format: 'b', length: '2', source: 'Book C-3 (contactless)', description: 'Card requirements returned to a contactless reader. Bit meanings as defined for Kernel 3 (Book C-3) and Kernel 7 (Book C-7); other kernels and schemes do not use this tag the same way.', bits: [
